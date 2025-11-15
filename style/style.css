@@ -1,0 +1,534 @@
+/* --- CONFIGURAÇÕES GERAIS --- */
+:root {
+    /* NOVA Paleta "Azul Meia-Noite" (Mais Sombria) */
+    --cor-fundo: #0A2239;           /* Azul Meia-Noite (Super escuro) */
+    --cor-fundo-item: #113F67;      /* Azul Escuro (Para os cards) */
+    --cor-acento: #34699A;          /* Azul Médio (Títulos e ícones) */
+    --cor-acento-hover: #58A0C8;    /* Azul Claro (Para hovers e detalhes) */
+    --cor-texto: #FBF5DE;           /* Creme (Texto principal) */
+
+    /* Cores de Ação (Mantidas) */
+    --cor-whatsapp: #25d366;
+    --cor-whatsapp-hover: #16a34a;
+    --cor-ligar: #1e88e5;
+    --cor-ligar-hover: #1565c0;
+
+    --transition: all 0.3s ease-in-out;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+img {
+    width: 100%;
+}
+
+body {
+    font-family: 'Open Sans', sans-serif;
+    background-color: var(--cor-fundo);
+    /* Gradiente ATUALIZADO com a nova paleta */
+    background: linear-gradient(170deg, var(--cor-fundo) 0%, var(--cor-fundo-item) 100%);
+    color: var(--cor-texto);
+    line-height: 1.6;
+    position: relative;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+    position: relative;
+    z-index: 2;
+}
+
+main, header, footer {
+    position: relative;
+    z-index: 2;
+}
+
+section {
+    padding: 60px 20px;
+    text-align: center;
+}
+
+/* Animação de revelação ao rolar */
+.reveal-section {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.reveal-section.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+h1, h2, h3, h4 {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+h2 {
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+    color: var(--cor-acento); 
+    font-weight: 900;
+    position: relative;
+    padding-bottom: 15px;
+}
+
+h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px; 
+    height: 5px; 
+    /* Este gradiente se atualiza sozinho com as novas cores */
+    background: linear-gradient(90deg, var(--cor-acento), var(--cor-acento-hover));
+    border-radius: 3px;
+}
+
+.description {
+    max-width: 650px;
+    margin: 0 auto;
+    font-size: 1.1rem;
+}
+
+/* --- CABEÇALHO / SEÇÃO PRINCIPAL (ATUALIZADO) --- */
+.hero {
+    padding: 60px 20px 40px;
+    text-align: center;
+    border-top: 5px solid var(--cor-acento); 
+    position: relative; 
+    
+    /* Filtro de fundo ATUALIZADO com a nova paleta escura */
+    /* Camada 1: Filtro azul (baseado no --cor-fundo e --cor-fundo-item) */
+    /* Camada 2: Sua imagem (hero-bg.jpg) */
+    background-image: 
+        linear-gradient(170deg, rgba(10, 34, 57, 0.9) 0%, rgba(17, 63, 103, 0.95) 100%),
+        url('../imagens/hero-bg.jpg');
+    
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-attachment: fixed; /* Efeito parallax sutil */
+}
+
+.hero .container {
+    position: relative;
+    z-index: 2;
+}
+
+.hero img.logo {
+    max-width: 350px;
+    margin-bottom: 30px;
+    border-radius: 15px; 
+}
+
+.hero h1 {
+    font-size: 3rem;
+    font-weight: 900;
+    margin-bottom: 15px;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+}
+
+.hero h3 {
+    font-size: 1.2rem;
+    font-weight: 400;
+    max-width: 600px;
+    margin: 0 auto 30px auto;
+    color: var(--cor-fundo); 
+    /* ATUALIZADO para o novo --cor-acento-hover (azul claro) */
+    background-color: var(--cor-acento-hover); 
+    padding: 10px;
+    border-radius: 10px;
+}
+
+.hero span{
+    color: var(--cor-texto); 
+}
+
+/* --- BOTÃO ANIMADO (CTA) --- */
+.cta-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--cor-whatsapp); 
+    color: #111; 
+    padding: 18px 36px;
+    font-size: 1.4rem;
+    font-weight: 700;
+    font-family: 'Poppins', sans-serif;
+    text-decoration: none;
+    border-radius: 30px;
+    transition: var(--transition);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+    position: relative;
+    overflow: hidden;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    user-select: none;
+}
+
+.cta-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+}
+
+.cta-button .text {
+    transition: var(--transition);
+    position: relative;
+    display: flex;
+    align-items: center;
+    z-index: 1;
+}
+
+.cta-button:hover .text {
+    color: var(--cor-texto); 
+    transform: scale(1.05);
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+}
+
+.cta-button .text i {
+    margin-right: 12px;
+    font-size: 1.6rem;
+}
+
+/* Animação do Pneu (Mantida) */
+.tire-track {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='105.735' height='313.29'%3E%3Cpath fill='%2316a34a' d='M0 0v74.222h15.273L27.876 0ZM0 239.069v74.221h27.876l-12.6-74.222ZM0 187.091v43.15h32.406l-21.663-43.15ZM0 83.047v43.149h32.406L10.743 83.047ZM0 135.072v43.148h10.743l21.663-43.148ZM37.594 0 24.988 74.222h43.15L80.743 0ZM24.988 239.069l12.6 74.222h43.148l-12.6-74.222ZM20.462 187.09l21.662 43.149h43.149L63.611 187.09ZM85.274 126.196 63.611 83.048H20.462l21.662 43.148ZM42.125 135.072 20.462 178.22h43.149l21.663-43.148ZM90.461 0l-12.6 74.222h27.875V0ZM77.859 239.069l12.6 74.222h15.273v-74.222ZM73.329 187.091l21.663 43.15h10.743v-43.15ZM73.329 83.047l21.663 43.149h10.743V83.047ZM94.992 135.072 73.329 178.22h32.406v-43.148Z'/%3E%3C/svg%3E");
+    background-repeat: repeat-x;
+    background-size: contain;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    z-index: 0;
+    transform: rotate(-35deg) scale(1.5);
+    mask-image: linear-gradient(90deg, black 50%, transparent 0%);
+    mask-size: 200% 200%;
+    mask-position: 100% 100%;
+    transition: var(--transition);
+}
+
+.cta-button:hover .tire-track {
+    opacity: 0.8;
+    mask-position: 0 0;
+}
+
+/* --- SEÇÃO DE SERVIÇOS, DIFERENCIAIS E ÁREA --- */
+.services-grid, .area-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    text-align: left;
+}
+
+.service-item, .area-item {
+    background-color: var(--cor-fundo-item); 
+    padding: 30px;
+    border-radius: 10px;
+    border-top: 5px solid var(--cor-acento); 
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3); 
+}
+
+.service-item:hover, .area-item:hover {
+    transform: translateY(-5px);
+    /* Sombra de hover ATUALIZADA para o novo --cor-acento-hover */
+    /* A cor rgba(88, 160, 200) é o #58A0C8 */
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4), 0 0 20px rgba(88, 160, 200, 0.3);
+}
+
+.service-item h3, .area-item h4 {
+    font-size: 1.4rem;
+    margin-bottom: 10px;
+    color: var(--cor-texto); 
+}
+
+.service-item i, .area-item i {
+    font-size: 2.5rem;
+    color: var(--cor-acento); 
+    margin-bottom: 15px;
+}
+
+.secao-clara {
+    background-color: var(--cor-fundo-item); 
+}
+
+/* --- SEÇÃO DE GALERIA / CARROSSEL --- */
+.carousel-container {
+    position: relative;
+    max-width: 900px;
+    margin: auto;
+    overflow: hidden;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.carousel-slide {
+    display: none;
+    position: relative;
+    width: 100%;
+}
+
+.carousel-slide img,
+.carousel-slide video {
+    width: 100%;
+    height: auto;
+    max-height: 600px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+    border-radius: 10px;
+}
+
+.carousel-slide video {
+    background: #000;
+}
+
+.carousel-text {
+    text-align: center;
+    padding: 20px;
+    margin-top: 20px;
+}
+
+.carousel-text h3 {
+    color: #FBF5DE;
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.carousel-text p {
+    color: #58A0C8;
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+.prev, .next {
+    cursor: pointer;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%); 
+    width: auto;
+    padding: 16px;
+    color: white;
+    font-weight: bold;
+    font-size: 20px;
+    transition: 0.6s ease;
+    border-radius: 0 3px 3px 0;
+    user-select: none;
+    background-color: rgba(0,0,0,0.2); 
+    backdrop-filter: blur(5px); 
+}
+
+.prev {
+    left: 0; 
+}
+
+.next {
+    right: 0; 
+}
+
+/* --- BOTÕES FLUTUANTES PARA CELULAR --- */
+.mobile-buttons-container {
+    display: none;
+    position: fixed;
+    bottom: 20px;
+    width: 100%;
+    padding: 0 20px;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+}
+
+.call-button-mobile {
+    pointer-events: all; 
+    background-color: var(--cor-ligar); 
+    color: var(--cor-texto); 
+    padding: 15px;
+    font-size: 1rem;
+    font-weight: 700;
+    font-family: 'Poppins', sans-serif;
+    text-decoration: none;
+    border-radius: 50px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.call-button-mobile.tel {
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+.call-button-mobile.zap {
+    background-color: var(--cor-whatsapp); 
+    width: 60px;
+    height: 60px;
+    font-size: 1.8rem;
+    color: white; 
+}
+
+.call-button-mobile.zap i {
+    margin-right: 0;
+}
+
+/* --- SEÇÃO DE DEPOIMENTOS --- */
+.depoimentos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+}
+
+.depoimento-card {
+    background-color: transparent;
+    border: 1px solid var(--cor-fundo-item); 
+    padding: 30px;
+    border-radius: 10px;
+    text-align: left;
+}
+
+.depoimento-card .estrelas {
+    color: #f1c40f; 
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+}
+
+.depoimento-card p {
+    font-style: italic;
+    margin-bottom: 15px;
+}
+
+.depoimento-card cite {
+    font-weight: bold;
+    color: var(--cor-acento-hover); /* ATUALIZADO para o novo hover */
+}
+
+/* --- RODAPÉ --- */
+footer {
+    background-color: var(--cor-fundo); 
+    text-align: center;
+    padding: 50px 20px;
+    border-top: 2px solid var(--cor-fundo-item); 
+}
+
+footer h2 {
+    font-size: 2rem;
+}
+
+footer p {
+    max-width: 600px;
+    margin: 15px auto;
+}
+
+footer .cta-button {
+    margin-top: 20px;
+}
+
+footer .contato-info {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-top: 30px;
+    margin-bottom: 15px;
+}
+
+footer .social-icons {
+    margin-top: 20px;
+}
+
+footer .social-icons a {
+    color: var(--cor-acento-hover); /* ATUALIZADO para o novo hover */
+    font-size: 2rem;
+    margin: 0 10px;
+    transition: color 0.2s ease;
+}
+
+footer .social-icons a:hover {
+    color: var(--cor-texto); 
+}
+
+footer .slogan {
+    font-size: 1.2rem;
+    color: var(--cor-acento); /* ATUALIZADO para o novo acento */
+    font-style: italic;
+    margin-top: 30px;
+}
+
+.call-button-mobile.tel {
+    left: 38%; 
+}
+
+.call-button-mobile.zap {
+    right: 3%; 
+}
+
+.call-button-mobile.tel:hover {
+    background-color: var(--cor-ligar-hover);
+    transform: scale(1.05); 
+}
+
+.call-button-mobile.zap:hover {
+    background-color: var(--cor-whatsapp-hover);
+    transform: scale(1.05);
+}
+
+.call-button-mobile i {
+    margin-right: 10px;
+}
+.call-button-mobile.zap i {
+    margin-right: 0;
+}
+
+.carousel-text h3, .carousel-text p {
+    color: white;
+}
+
+/* --- AJUSTES PARA CELULAR (RESPONSIVO) --- */
+@media (max-width: 768px) {
+    h1, .hero h1 { font-size: 2.5rem; text-align: center;}
+    h2 { font-size: 2rem; }
+    .hero img.logo { max-width: 280px; }
+    .text {border-radius: 30px; }
+    .cta-button { font-size: 1.2rem; padding: 15px 30px; }
+    .hero {
+        padding-top: 40px;
+        background-attachment: scroll; 
+    }
+    
+    .mobile-buttons-container {
+        display: flex; 
+    }
+    
+    .call-button-mobile.tel {
+        left: 0;
+        transform: none;
+        position: relative;
+        width: 65%; 
+    }
+    .call-button-mobile.zap {
+        right: 0;
+        transform: none;
+        position: relative;
+        width: 30%; 
+        font-size: 1.6rem; 
+    }
+}
