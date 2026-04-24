@@ -2,6 +2,10 @@
 let slideIndex = 1;
 let slideInterval;
 
+// Touch/swipe support
+let startX = 0;
+let endX = 0;
+
 function showSlides(n) {
     let i;
     let slides = document.getElementsByClassName("carousel-slide");
@@ -10,13 +14,19 @@ function showSlides(n) {
     if (n > slides.length) {slideIndex = 1}
     if (n < 1) {slideIndex = slides.length}
     for (i = 0; i < slides.length; i++) {
+        slides[i].classList.remove("active");
         slides[i].style.display = "none";
+        slides[i].style.opacity = 0;
     }
     for (i = 0; i < dots.length; i++) {
         dots[i].className = dots[i].className.replace(" active-dot", "");
+        dots[i].classList.remove("active");
     }
+    slides[slideIndex-1].classList.add("active");
     slides[slideIndex-1].style.display = "block";
+    slides[slideIndex-1].style.opacity = 1;
     dots[slideIndex-1].className += " active-dot";
+    dots[slideIndex-1].classList.add("active");
 }
 
 function plusSlides(n) {
@@ -58,10 +68,34 @@ function reveal() {
 
 // --- INICIALIZAÇÃO QUANDO O CONTEÚDO DA PÁGINA É CARREGADO ---
 document.addEventListener("DOMContentLoaded", function() {
+    // Fade in da página
+    document.body.classList.add('loaded');
     // Inicia o carrossel
     if (document.getElementsByClassName("carousel-slide").length > 0) {
         showSlides(slideIndex);
         slideInterval = setInterval(autoSlides, 5000);
+        // Touch events para mobile
+        const carousel = document.querySelector('.carousel-container');
+        if (carousel) {
+            carousel.addEventListener('touchstart', function(e) {
+                startX = e.touches[0].clientX;
+            });
+            carousel.addEventListener('touchmove', function(e) {
+                endX = e.touches[0].clientX;
+            });
+            carousel.addEventListener('touchend', function(e) {
+                let diff = startX - endX;
+                if (Math.abs(diff) > 50) {
+                    if (diff > 0) {
+                        plusSlides(1); // Swipe left
+                    } else {
+                        plusSlides(-1); // Swipe right
+                    }
+                }
+                startX = 0;
+                endX = 0;
+            });
+        }
     }
 
     // Inicia o observador da animação de scroll
